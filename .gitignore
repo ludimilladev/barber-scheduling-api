@@ -1,0 +1,34 @@
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+
+# Variáveis de ambiente (senhas, chaves, URL do banco)
+.env
+.env.*
+!.env.example
+
+# Banco de dados local (SQLite)
+*.db
+*.sqlite
+*.sqlite3
+
+# Caches de ferramentas
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Build e empacotamento
+build/
+dist/
+*.egg-info/
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
