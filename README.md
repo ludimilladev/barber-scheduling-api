@@ -148,6 +148,3 @@ Códigos de resposta usados: `200` (sucesso), `201` (criado), `204` (removido),
 - Migração para PostgreSQL e uso do Alembic
 - Testes automatizados
 
-## Autor
-
-Feito por **<Ludimilla Duarte>** · [GitHub](https://github.com/ludimilladev)
