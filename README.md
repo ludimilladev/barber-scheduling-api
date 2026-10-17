@@ -9,6 +9,7 @@ Em desenvolvimento.
 
 - [x] CRUD de barbeiros
 - [x] CRUD de serviços
+- [x] CRUD de clientes, com validação de telefone
 - [ ] Agendamentos (appointments), com regra para evitar conflito de horário
 - [ ] Migração do SQLite para PostgreSQL
 - [ ] Migrações de banco com Alembic
@@ -20,6 +21,7 @@ Em desenvolvimento.
 - [FastAPI](https://fastapi.tiangolo.com/): framework web e documentação automática
 - [SQLAlchemy 2.0](https://www.sqlalchemy.org/): ORM para acesso ao banco
 - [Pydantic v2](https://docs.pydantic.dev/): validação e serialização dos dados
+- [phonenumbers](https://github.com/daviddrysdale/python-phonenumbers) (via `pydantic-extra-types`): validação e padronização de telefones
 - SQLite (atual) e PostgreSQL (planejado)
 - [Ruff](https://docs.astral.sh/ruff/) e [Black](https://black.readthedocs.io/): lint e formatação
 
@@ -107,7 +109,20 @@ Todas as rotas usam o prefixo `/api/v1`.
 | PATCH | `/services/{id}` | Atualiza apenas os campos enviados |
 | DELETE | `/services/{id}` | Remove um serviço |
 
-### Exemplo
+### Clientes
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/clients` | Lista todos os clientes |
+| GET | `/clients/{id}` | Busca um cliente |
+| POST | `/clients` | Cria um cliente |
+| PUT | `/clients/{id}` | Substitui todos os dados do cliente |
+| PATCH | `/clients/{id}` | Atualiza apenas os campos enviados |
+| DELETE | `/clients/{id}` | Remove um cliente |
+
+### Exemplos
+
+Criando um serviço:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/v1/services \
@@ -126,6 +141,24 @@ Resposta (`201 Created`):
 }
 ```
 
+Criando um cliente (o telefone é padronizado automaticamente):
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/v1/clients \
+  -H "Content-Type: application/json" \
+  -d '{"client_name": "Ana Souza", "phone": "(21) 98765-4321"}'
+```
+
+Resposta (`201 Created`):
+
+```json
+{
+  "id": 1,
+  "client_name": "Ana Souza",
+  "phone": "+5521987654321"
+}
+```
+
 ## Regras de validação
 
 | Campo | Regra |
@@ -135,6 +168,8 @@ Resposta (`201 Created`):
 | `service_name` | texto de 2 a 100 caracteres |
 | `price` | maior que zero, até 2 casas decimais |
 | `duration_minutes` | inteiro maior que zero |
+| `client_name` | texto de 2 a 100 caracteres |
+| `phone` | número de telefone válido (Brasil por padrão), salvo no formato internacional E.164 (`+5521999999999`) |
 
 Espaços no início e no fim dos textos são removidos automaticamente.
 
@@ -143,8 +178,7 @@ Códigos de resposta usados: `200` (sucesso), `201` (criado), `204` (removido),
 
 ## Próximos passos
 
-- Tabela de agendamentos ligando barbeiro, serviço e horário
+- Tabela de agendamentos ligando barbeiro, cliente, serviço e horário
 - Regra para impedir dois agendamentos no mesmo horário para o mesmo barbeiro
 - Migração para PostgreSQL e uso do Alembic
 - Testes automatizados
-
