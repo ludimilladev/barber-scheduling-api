@@ -1,3 +1,4 @@
+🇧🇷 Português | [🇺🇸 English](README.en.md)
 # Barber API
 
 API REST para agendamento em barbearias, construída com **FastAPI**, **SQLAlchemy** e **Pydantic**.
