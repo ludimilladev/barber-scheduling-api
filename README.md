@@ -49,7 +49,7 @@ o **crud** conversa com o banco e o **model** descreve a tabela.
 
 ```bash
 # 1. Clonar o repositório
-git clone https://github.com/<seu-usuario>/barber_api.git
+git clone https://github.com/ludimilladev/barber_api.git
 cd barber_api
 
 # 2. Criar e ativar o ambiente virtual
